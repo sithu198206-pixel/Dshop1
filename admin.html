@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Shop Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-mode">
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a href="index.html" class="brand">
+                <img src="Image/logo.png" class="brand-logo" alt="Diamond Shop logo">
+                <div class="brand-copy">
+                    <strong id="admin-brand-name-display">Diamond Shop</strong>
+                    <span id="admin-brand-subtitle-display">Simple MLBB top up</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="Admin">
+                <a href="index.html">Customer Shop</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shell page-shell">
+        <section class="panel admin-panel">
+            <div class="panel-head">
+                <div>
+                    <span class="panel-tag">Admin</span>
+                    <h2>Admin control panel</h2>
+                    <p>Private admin page for order status, replies, receipts, and store settings.</p>
+                </div>
+            </div>
+
+            <div class="admin-gate" id="admin-gate">
+                <label class="field">
+                    <span>Admin passcode</span>
+                    <input type="password" id="admin-passcode" placeholder="Enter admin passcode">
+                </label>
+                <button class="button button-primary" id="admin-unlock" type="button">Unlock Admin</button>
+                <p class="helper-copy">This page is not shown on the customer storefront.</p>
+                <div class="admin-message" id="admin-auth-message"></div>
+            </div>
+
+            <div class="admin-shell is-hidden" id="admin-shell">
+                <div class="admin-toolbar">
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <span>Total</span>
+                            <strong id="stat-total">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Pending</span>
+                            <strong id="stat-pending">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Processing</span>
+                            <strong id="stat-processing">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Filled</span>
+                            <strong id="stat-filled">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span>Rejected</span>
+                            <strong id="stat-rejected">0</strong>
+                        </div>
+                    </div>
+
+                    <button class="button button-secondary" id="admin-lock-button" type="button">Lock Panel</button>
+                </div>
+
+                <div class="admin-grid">
+                    <form class="admin-card settings-card" id="settings-form">
+                        <div class="admin-card-head">
+                            <h3>Store settings</h3>
+                            <p>Update the visible store text and payment account details.</p>
+                        </div>
+
+                        <div class="settings-grid">
+                            <label class="field">
+                                <span>Shop name</span>
+                                <input type="text" id="admin-brand-name">
+                            </label>
+                            <label class="field">
+                                <span>Shop subtitle</span>
+                                <input type="text" id="admin-brand-subtitle">
+                            </label>
+                            <label class="field">
+                                <span>Hero tag</span>
+                                <input type="text" id="admin-hero-tag">
+                            </label>
+                            <label class="field">
+                                <span>Payment phone</span>
+                                <input type="text" id="admin-payment-phone">
+                            </label>
+                            <label class="field field-span-2">
+                                <span>Hero title</span>
+                                <input type="text" id="admin-hero-title">
+                            </label>
+                            <label class="field field-span-2">
+                                <span>Hero description</span>
+                                <input type="text" id="admin-hero-description">
+                            </label>
+                            <label class="field">
+                                <span>Payment name</span>
+                                <input type="text" id="admin-payment-name">
+                            </label>
+                            <label class="field">
+                                <span>Notice text</span>
+                                <input type="text" id="admin-notice-text">
+                            </label>
+                            <label class="field field-span-2">
+                                <span>Notice subtext</span>
+                                <input type="text" id="admin-notice-subtext">
+                            </label>
+                        </div>
+
+                        <div class="admin-actions">
+                            <button class="button button-primary" type="submit">Save Settings</button>
+                            <button class="button button-secondary" id="admin-reset-settings" type="button">Reset Default</button>
+                        </div>
+
+                        <div class="admin-message" id="admin-settings-message"></div>
+                    </form>
+
+                    <div class="admin-card orders-card">
+                        <div class="admin-card-head">
+                            <h3>Manage orders</h3>
+                            <p>Search orders, change status, save replies, and open receipts.</p>
+                        </div>
+
+                        <label class="field">
+                            <span>Search orders</span>
+                            <input type="text" id="admin-order-search" placeholder="Search by order ID, player ID, nickname, or package">
+                        </label>
+
+                        <div class="admin-message" id="admin-orders-message"></div>
+
+                        <div class="admin-orders" id="admin-orders">
+                            <p class="empty-copy">No orders yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

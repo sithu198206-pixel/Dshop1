@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header" id="top">
+        <div class="shell header-inner">
+            <a href="#top" class="brand">
+                <img src="Image/logo.png" class="brand-logo" alt="Diamond Shop logo">
+                <div class="brand-copy">
+                    <strong id="brand-name">Diamond Shop</strong>
+                    <span id="brand-subtitle">Simple MLBB top up</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#order">Order</a>
+                <a href="#track">Track</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shell page-shell">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <span class="hero-tag" id="hero-tag">Website order flow</span>
+                <h1 id="hero-title">Clear MLBB top up with easy order tracking.</h1>
+                <p id="hero-description">
+                    Customers can place orders and track them by order ID in a clean customer-only view. Admin updates stay on the private admin page.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#order">Start Order</a>
+                    <a class="button button-secondary" href="#track">Track Order</a>
+                </div>
+            </div>
+
+            <div class="hero-side">
+                <div class="hero-metric">
+                    <strong>1</strong>
+                    <span>Customer places the order</span>
+                </div>
+                <div class="hero-metric">
+                    <strong>2</strong>
+                    <span>Admin updates orders on the private page</span>
+                </div>
+                <div class="hero-metric">
+                    <strong>3</strong>
+                    <span>Customer checks status by order ID</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="workspace-grid">
+            <section class="panel order-panel" id="order">
+                <div class="panel-head">
+                    <div>
+                        <span class="panel-tag">Order</span>
+                        <h2>Place a new order</h2>
+                        <p>Complete the account check, package selection, payment choice, and receipt upload before placing the order.</p>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-block-head">
+                        <strong>1. MLBB account</strong>
+                        <p>Check the nickname first so the order goes to the right account.</p>
+                    </div>
+
+                    <form class="lookup-form" id="lookup-form">
+                        <label class="field">
+                            <span>In-game ID</span>
+                            <input type="number" name="game_id" id="Id" placeholder="Enter in-game ID">
+                        </label>
+                        <label class="field">
+                            <span>Server ID</span>
+                            <input type="number" name="server_id" id="Server" placeholder="Enter server ID">
+                        </label>
+                        <button class="button button-primary" type="submit">Check Account</button>
+                    </form>
+
+                    <div id="result" class="result" aria-live="polite"></div>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-block-head">
+                        <strong>2. Choose package</strong>
+                        <p>Select one package for this order.</p>
+                    </div>
+
+                    <article class="featured-offer">
+                        <div class="featured-copy">
+                            <span class="featured-label" id="featured-label">Popular</span>
+                            <h3 id="featured-name">Weekly Pass</h3>
+                            <p id="featured-description">Best quick-pick option for regular top up orders.</p>
+                        </div>
+
+                        <button class="featured-button price-option" id="featured-package" type="button" data-item="" data-price="" aria-pressed="false">
+                            <strong id="featured-price">6,650 ks</strong>
+                            <span>Select</span>
+                        </button>
+                    </article>
+
+                    <div class="package-group">
+                        <div class="group-head">
+                            <h3>Quick Diamond</h3>
+                            <span>Starter</span>
+                        </div>
+                        <div class="package-grid compact-grid" id="quick-packages"></div>
+                    </div>
+
+                    <div class="package-group">
+                        <div class="group-head">
+                            <h3>Diamond Prices</h3>
+                            <span>Main</span>
+                        </div>
+                        <div class="package-grid" id="main-packages"></div>
+                    </div>
+
+                    <div class="package-group">
+                        <div class="group-head">
+                            <h3>2x Double Diamond</h3>
+                            <span>Bonus</span>
+                        </div>
+                        <div class="package-grid compact-grid" id="bonus-packages"></div>
+                        <p class="footnote" id="bonus-footnote"></p>
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-block-head">
+                        <strong>3. Select payment</strong>
+                        <p>Transfer after selecting the package.</p>
+                    </div>
+
+                    <div class="payment-info">
+                        <div class="payment-detail">
+                            <span>Phone number</span>
+                            <strong id="payment-phone">09452459546</strong>
+                        </div>
+                        <div class="payment-detail">
+                            <span>Account name</span>
+                            <strong id="payment-name">SithuMaung</strong>
+                        </div>
+                    </div>
+
+                    <div class="payment-grid" id="payment-grid"></div>
+                    <div class="selection-note" id="payment-selection-note">Choose a payment channel for this order.</div>
+                </div>
+
+                <div class="section-block">
+                    <div class="section-block-head">
+                        <strong>4. Upload receipt</strong>
+                        <p>The order cannot be placed without payment proof.</p>
+                    </div>
+
+                    <label class="field">
+                        <span>Receipt screenshot or PDF</span>
+                        <input type="file" id="receipt-file" accept="image/*,.pdf">
+                    </label>
+
+                    <label class="field">
+                        <span>Receipt note</span>
+                        <input type="text" id="receipt-note" placeholder="Optional transfer ID or short note">
+                    </label>
+
+                    <div class="selection-note" id="receipt-status">Upload screenshot or PDF receipt before placing the order.</div>
+                </div>
+
+                <div class="submit-row">
+                    <button class="button button-primary submit-button" id="order-button" type="button" disabled>Place Order</button>
+                    <p class="helper-copy">The live server will generate an order ID immediately after saving the order.</p>
+                    <div class="order-status" id="order-status"></div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="panel summary-panel">
+                    <div class="panel-head">
+                        <div>
+                            <span class="panel-tag">Summary</span>
+                            <h2>Current order</h2>
+                        </div>
+                    </div>
+
+                    <div class="summary-list">
+                        <div class="summary-item" id="summary-package-row">
+                            <span>Package</span>
+                            <strong id="selection-note">Select a package</strong>
+                        </div>
+                        <div class="summary-item" id="summary-total-row">
+                            <span>Total</span>
+                            <strong id="summary-total-note">MMK total</strong>
+                        </div>
+                        <div class="summary-item" id="summary-payment-row">
+                            <span>Payment</span>
+                            <strong id="summary-payment-note">Choose payment</strong>
+                        </div>
+                        <div class="summary-item" id="summary-account-row">
+                            <span>Account</span>
+                            <strong id="summary-account-note">Enter ID and check account</strong>
+                        </div>
+                        <div class="summary-item" id="summary-receipt-row">
+                            <span>Receipt</span>
+                            <strong id="summary-receipt-note">Upload receipt</strong>
+                        </div>
+                        <div class="summary-item" id="summary-order-row">
+                            <span>Latest order ID</span>
+                            <strong id="summary-order-id">Will appear after placing order</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel note-panel">
+                    <span class="panel-tag">Store note</span>
+                    <p id="notice-text">Prices may change at any time.</p>
+                    <p class="helper-copy" id="notice-subtext">Orders sync through the live website server, and admin updates are handled on the private admin page only.</p>
+                </section>
+            </aside>
+        </section>
+
+        <section class="management-grid">
+            <section class="panel track-panel" id="track">
+                <div class="panel-head">
+                    <div>
+                        <span class="panel-tag">Track</span>
+                        <h2>Check order status</h2>
+                        <p>Enter the order ID to see the latest status and admin reply.</p>
+                    </div>
+                </div>
+
+                <div class="track-tools">
+                    <label class="field">
+                        <span>Order ID</span>
+                        <input type="text" id="track-order-id" placeholder="Example: DS-20260501-AB12">
+                    </label>
+
+                    <div class="track-buttons">
+                        <button class="button button-primary" id="track-order-button" type="button">Check Status</button>
+                        <button class="button button-secondary" id="last-order-button" type="button">Use Last Order</button>
+                    </div>
+                </div>
+
+                <div class="track-result" id="track-result">
+                    <p class="empty-copy">No order selected yet.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="site.js"></script>
+</body>
+</html>
